@@ -1,0 +1,667 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Portofolio Adhitya </title>
+
+  <!-- Google Fonts: Poppins -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- Font Awesome (ikon sosial) -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+  <!-- Swiper.js CSS -->
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+
+  <!-- Tailwind CSS CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: { poppins: ['Poppins', 'sans-serif'] },
+          colors: {
+            dark:    '#0d0d14',
+            darker:  '#08080f',
+            card:    '#13131f',
+            border:  '#1e1e30',
+            accent:  '#7c5cfc',
+            accent2: '#5b8def',
+            glow:    'rgba(124,92,252,0.35)',
+          },
+        },
+      },
+    };
+  </script>
+
+  <style>
+    /* ── Base ─────────────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Poppins', sans-serif;
+      background-color: #0d0d14;
+      color: #e2e2f0;
+      min-height: 100vh;
+      overflow-x: hidden;
+    }
+
+    /* ── Noise texture overlay ────────────────────── */
+    body::before {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)' opacity='0.04'/%3E%3C/svg%3E");
+      background-size: 200px 200px;
+      pointer-events: none;
+      z-index: 0;
+      opacity: 0.5;
+    }
+
+    /* ── Gradient mesh background ─────────────────── */
+    .mesh {
+      position: fixed;
+      inset: 0;
+      z-index: 0;
+      pointer-events: none;
+      background:
+        radial-gradient(ellipse 60% 50% at 20% 20%, rgba(124,92,252,0.18) 0%, transparent 70%),
+        radial-gradient(ellipse 50% 40% at 80% 80%, rgba(91,141,239,0.14) 0%, transparent 70%),
+        radial-gradient(ellipse 40% 60% at 60% 30%, rgba(124,92,252,0.08) 0%, transparent 70%);
+    }
+
+    /* ── Scrollbar ────────────────────────────────── */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: #08080f; }
+    ::-webkit-scrollbar-thumb { background: #7c5cfc55; border-radius: 99px; }
+
+    /* ── Section wrapper ──────────────────────────── */
+    .section-wrap { position: relative; z-index: 1; }
+
+    /* ── Avatar ring ──────────────────────────────── */
+    .avatar-ring {
+      position: relative;
+      display: inline-block;
+      border-radius: 9999px;
+      padding: 3px;
+      background: linear-gradient(135deg, #7c5cfc, #5b8def);
+      box-shadow: 0 0 40px rgba(124,92,252,0.45);
+    }
+    .avatar-ring img,
+    .avatar-ring .avatar-placeholder {
+      border-radius: 9999px;
+      display: block;
+    }
+    .avatar-placeholder {
+      width: 128px;
+      height: 128px;
+      background: #13131f;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 3.5rem;
+      color: #7c5cfc;
+    }
+
+    /* ── Badge chip ───────────────────────────────── */
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      background: rgba(124,92,252,0.15);
+      border: 1px solid rgba(124,92,252,0.35);
+      border-radius: 999px;
+      padding: 4px 14px;
+      font-size: 0.75rem;
+      font-weight: 600;
+      color: #a78bfa;
+      letter-spacing: 0.05em;
+      text-transform: uppercase;
+    }
+
+    /* ── Social link buttons ──────────────────────── */
+    .social-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 10px 22px;
+      border-radius: 12px;
+      font-size: 0.875rem;
+      font-weight: 600;
+      text-decoration: none;
+      transition: all 0.25s ease;
+      border: 1px solid transparent;
+    }
+    .social-btn.primary {
+      background: linear-gradient(135deg, #7c5cfc, #5b8def);
+      color: #fff;
+      box-shadow: 0 4px 20px rgba(124,92,252,0.4);
+    }
+    .social-btn.primary:hover {
+      transform: translateY(-3px);
+      box-shadow: 0 8px 30px rgba(124,92,252,0.6);
+      filter: brightness(1.1);
+    }
+    .social-btn.ghost {
+      background: rgba(255,255,255,0.04);
+      border-color: #1e1e30;
+      color: #c4c4dc;
+    }
+    .social-btn.ghost:hover {
+      background: rgba(124,92,252,0.12);
+      border-color: #7c5cfc;
+      color: #a78bfa;
+      transform: translateY(-3px);
+    }
+
+    /* ── Section heading ──────────────────────────── */
+    .section-heading {
+      font-size: clamp(1.5rem, 3vw, 2rem);
+      font-weight: 700;
+      background: linear-gradient(135deg, #e2e2f0 30%, #7c5cfc);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      display: inline-block;
+    }
+    .section-line {
+      display: inline-block;
+      width: 48px;
+      height: 3px;
+      background: linear-gradient(90deg, #7c5cfc, #5b8def);
+      border-radius: 99px;
+      vertical-align: middle;
+      margin-right: 12px;
+    }
+
+    /* ── Swiper / Karya ───────────────────────────── */
+    .swiper {
+      padding: 16px 4px 40px !important;
+      overflow: visible !important;
+    }
+    .swiper-wrapper { align-items: stretch; }
+
+    /* ── Karya card ───────────────────────────────── */
+    .karya-card {
+      background: #13131f;
+      border: 1px solid #1e1e30;
+      border-radius: 20px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      height: 100%;
+      transition: transform 0.3s cubic-bezier(.23,1,.32,1), box-shadow 0.3s ease, border-color 0.3s ease;
+    }
+    .karya-card:hover {
+      transform: translateY(-8px) scale(1.025);
+      box-shadow: 0 20px 60px rgba(124,92,252,0.3);
+      border-color: rgba(124,92,252,0.5);
+    }
+    .karya-card img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.4s ease;
+    }
+    .karya-card:hover img { transform: scale(1.06); }
+    .karya-img-wrap { overflow: hidden; }
+
+    .karya-body { padding: 20px; flex: 1; display: flex; flex-direction: column; }
+    .karya-title {
+      font-size: 1rem;
+      font-weight: 700;
+      color: #e2e2f0;
+      margin-bottom: 6px;
+    }
+    .karya-desc {
+      font-size: 0.82rem;
+      color: #8888aa;
+      line-height: 1.6;
+      flex: 1;
+    }
+    .karya-btn {
+      margin-top: 16px;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 18px;
+      background: linear-gradient(135deg, #7c5cfc22, #5b8def22);
+      border: 1px solid rgba(124,92,252,0.4);
+      border-radius: 10px;
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: #a78bfa;
+      text-decoration: none;
+      transition: all 0.25s ease;
+      align-self: flex-start;
+    }
+    .karya-btn:hover {
+      background: linear-gradient(135deg, #7c5cfc, #5b8def);
+      border-color: transparent;
+      color: #fff;
+      box-shadow: 0 4px 16px rgba(124,92,252,0.45);
+      transform: translateX(3px);
+    }
+
+    /* ── Swiper nav buttons ───────────────────────── */
+    .swiper-button-next,
+    .swiper-button-prev {
+      width: 44px !important;
+      height: 44px !important;
+      border-radius: 50% !important;
+      background: rgba(124,92,252,0.18) !important;
+      border: 1px solid rgba(124,92,252,0.4) !important;
+      color: #a78bfa !important;
+      top: 42% !important;
+      transition: all 0.25s ease !important;
+    }
+    .swiper-button-next:hover,
+    .swiper-button-prev:hover {
+      background: #7c5cfc !important;
+      color: #fff !important;
+      box-shadow: 0 0 20px rgba(124,92,252,0.5) !important;
+    }
+    .swiper-button-next::after,
+    .swiper-button-prev::after {
+      font-size: 14px !important;
+      font-weight: 800 !important;
+    }
+    .swiper-pagination-bullet {
+      background: #7c5cfc !important;
+      opacity: 0.4 !important;
+    }
+    .swiper-pagination-bullet-active { opacity: 1 !important; }
+
+    /* ── Skill chips ──────────────────────────────── */
+    .skill-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 6px 14px;
+      background: rgba(255,255,255,0.04);
+      border: 1px solid #1e1e30;
+      border-radius: 8px;
+      font-size: 0.8rem;
+      color: #9090b8;
+      transition: all 0.2s ease;
+    }
+    .skill-chip:hover {
+      border-color: #7c5cfc55;
+      color: #c4c4dc;
+      background: rgba(124,92,252,0.08);
+    }
+
+    /* ── Footer ───────────────────────────────────── */
+    footer {
+      position: relative;
+      z-index: 1;
+      border-top: 1px solid #1e1e30;
+      padding: 28px 24px;
+      text-align: center;
+      font-size: 0.8rem;
+      color: #4a4a6a;
+    }
+
+    /* ── Fade-in on load ──────────────────────────── */
+    @keyframes fadeUp {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+    .fade-up { animation: fadeUp 0.7s cubic-bezier(.23,1,.32,1) both; }
+    .delay-1 { animation-delay: 0.1s; }
+    .delay-2 { animation-delay: 0.2s; }
+    .delay-3 { animation-delay: 0.3s; }
+    .delay-4 { animation-delay: 0.4s; }
+    .delay-5 { animation-delay: 0.55s; }
+    .delay-6 { animation-delay: 0.7s; }
+
+    /* ── Responsive tweak ─────────────────────────── */
+    @media (max-width: 640px) {
+      .social-btn { padding: 9px 16px; font-size: 0.8rem; }
+    }
+  </style>
+</head>
+<body class="font-poppins">
+
+  <!-- Mesh background -->
+  <div class="mesh"></div>
+
+  <!-- ════════════════════════════════════════════════
+       HERO / PROFIL
+       ════════════════════════════════════════════════ -->
+  <section class="section-wrap min-h-screen flex flex-col items-center justify-center px-6 py-20 text-center">
+
+    <!-- Avatar -->
+    <div class="avatar-ring fade-up delay-1 mb-6">
+      <!--
+        OPSIONAL: Ganti <div class="avatar-placeholder"> dengan:
+        <img src="foto-kamu.jpg" alt="Foto Profil" width="40" height="50" />
+        jika kamu ingin memakai foto sendiri.
+      -->
+        <img src="muka.jpeg" alt="Foto Profil" width="128" height="128" />
+        <i class="fa-solid fa-user"></i>
+      </div>
+    </div>
+
+    <!-- Badge status -->
+    <div class="badge fade-up delay-2 mb-4">
+      <i class="fa-solid fa-graduation-cap text-xs"></i>
+      Fresh Graduate SMK
+    </div>
+
+    <!-- Nama -->
+    <!-- ✏️ GANTI "Nama Saya" dengan nama lengkap kamu -->
+    <h1 class="fade-up delay-3 text-4xl sm:text-5xl font-extrabold tracking-tight text-white mb-3">
+      Adhitya <span style="background: linear-gradient(135deg,#7c5cfc,#5b8def); -webkit-background-clip:text; -webkit-text-fill-color:transparent; background-clip:text;">Sahid</span>
+    </h1>
+
+    <!-- Deskripsi -->
+    <p class="fade-up delay-4 text-base sm:text-lg text-[#8888aa] max-w-md leading-relaxed mb-8">
+      Saya lulusan SMK yang suka membuat karya digital.<br/>
+      <span class="text-[#6060aa] text-sm">Desain · Web · Kreativitas</span>
+    </p>
+
+    <!-- Tombol Sosial -->
+    <div class="fade-up delay-5 flex flex-wrap justify-center gap-3 mb-10">
+
+      <!--
+        ✏️ GANTI "https://github.com/username" dengan link GitHub kamu.
+      -->
+      <a href="https://github.com/Adhityasahid" target="_blank" rel="noopener" class="social-btn primary">
+        <i class="fa-brands fa-github text-base"></i>
+        GitHub
+      </a>
+
+      <!--
+        ✏️ GANTI "email@example.com" dengan email kamu.
+      -->
+      <a href="pratam45adit@gmail.com" class="social-btn ghost">
+        <i class="fa-solid fa-envelope text-base"></i>
+        Email
+      </a>
+
+      <!--
+        ✏️ GANTI link LinkedIn atau Instagram di bawah ini.
+        Pilih salah satu — hapus yang tidak dipakai.
+      -->
+      <!-- LinkedIn -->
+      <a href="https://linkedin.com/in/username" target="_blank" rel="noopener" class="social-btn ghost">
+        <i class="fa-brands fa-linkedin text-base"></i>
+        LinkedIn
+      </a>
+
+      <!-- Instagram (uncomment jika ingin pakai Instagram, hapus LinkedIn di atas) -->
+      <!--
+      <a href="https://instagram.com/username" target="_blank" rel="noopener" class="social-btn ghost">
+        <i class="fa-brands fa-instagram text-base"></i>
+        Instagram
+      </a>
+      -->
+    </div>
+
+    <!-- Skill chips -->
+    <div class="fade-up delay-6 flex flex-wrap justify-center gap-2 max-w-lg">
+      <span class="skill-chip"><i class="fa-brands fa-html5 text-orange-400"></i> HTML/CSS</span>
+      <span class="skill-chip"><i class="fa-brands fa-js text-yellow-400"></i> JavaScript</span>
+      <span class="skill-chip"><i class="fa-solid fa-palette text-pink-400"></i> Desain UI</span>
+      <span class="skill-chip"><i class="fa-brands fa-figma text-purple-400"></i> Figma</span>
+      <span class="skill-chip"><i class="fa-solid fa-code text-blue-400"></i> Web Dev</span>
+    </div>
+
+    <!-- Scroll indicator -->
+    <a href="#karya" class="mt-14 flex flex-col items-center gap-1 text-[#4a4a6a] text-xs hover:text-[#7c5cfc] transition-colors duration-300">
+      <span>Lihat karya</span>
+      <i class="fa-solid fa-chevron-down animate-bounce"></i>
+    </a>
+  </section>
+
+  <!-- ════════════════════════════════════════════════
+       KARYA (PORTFOLIO HORIZONTAL SCROLL)
+       ════════════════════════════════════════════════ -->
+  <section id="karya" class="section-wrap px-4 sm:px-8 py-20">
+    <div class="max-w-6xl mx-auto">
+
+      <!-- Heading -->
+      <div class="mb-10">
+        <span class="section-line"></span>
+        <span class="section-heading">Karya Saya</span>
+        <p class="text-[#6060aa] text-sm mt-2 ml-1">Geser ke kanan untuk lihat lebih banyak →</p>
+      </div>
+
+      <!-- Swiper container -->
+      <div class="swiper mySwiper" style="padding: 0 50px;">
+        <div class="swiper-wrapper">
+
+          <!--
+            ════════════════════════════════════
+            ✏️ DATA KARYA — Edit bagian ini!
+            Salin blok <div class="swiper-slide"> untuk menambah karya baru.
+            Ganti:
+              - src="https://picsum.photos/..." → URL gambar karya kamu
+              - Judul karya
+              - Deskripsi karya
+              - href="https://example.com/karya..." → link karya kamu
+            ════════════════════════════════════
+          -->
+
+          <!-- Karya 1 -->
+          <div class="swiper-slide" style="width: 280px; height: auto;">
+            <div class="karya-card">
+              <div class="karya-img-wrap">
+                <img src="https://picsum.photos/300/200?random=11" alt="Aplikasi Kasir" loading="lazy" />
+              </div>
+              <div class="karya-body">
+                <p class="karya-title">Aplikasi Kasir</p>
+                <p class="karya-desc">Aplikasi kasir sederhana berbasis web untuk mengelola transaksi toko kecil dengan fitur cetak struk.</p>
+                <!-- ✏️ Ganti link karya 1 -->
+                <a href="https://example.com/karya1" target="_blank" rel="noopener" class="karya-btn">
+                  <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+                  Lihat Karya
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Karya 2 -->
+          <div class="swiper-slide" style="width: 280px; height: auto;">
+            <div class="karya-card">
+              <div class="karya-img-wrap">
+                <img src="WEB sekolah.jpeg" alt="Website Sekolah" loading="lazy" />
+              </div>
+              <div class="karya-body">
+                <p class="karya-title">Website Sekolah</p>
+                <p class="karya-desc">Website profil sekolah lengkap dengan halaman berita, galeri foto, dan form pendaftaran siswa baru.</p>
+                <!-- ✏️ Ganti link karya 2 -->
+                <a href="https://smk-radarr.netlify.app" target="_blank" rel="noopener" class="karya-btn">
+                  <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+                  Lihat Karya
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Karya 3 -->
+          <div class="swiper-slide" style="width: 280px; height: auto;">
+            <div class="karya-card">
+              <div class="karya-img-wrap">
+                <img src="e comers.jpeg" alt="Website E-commerce" loading="lazy" />
+              </div>
+              <div class="karya-body">
+                <p class="karya-title">Website E-Commerce</p>
+                <p class="karya-desc">Desain antarmuka toko online modern yang responsif dan interaktif, dirancang untuk memaksimalkan kenyamanan pengalaman berbelanja.</p>
+                <!-- ✏️ Ganti link karya 3 -->
+                <a href="https://webtokoo.netlify.app" target="_blank" rel="noopener" class="karya-btn">
+                  <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+                  Lihat Karya
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!-- Karya 4 -->
+          <div class="swiper-slide" style="width: 280px; height: auto;">
+            <div class="karya-card">
+              <div class="karya-img-wrap">
+                <img src="https://picsum.photos/300/200?random=44" alt="Landing Page Produk" loading="lazy" />
+              </div>
+              <div class="karya-body">
+                <p class="karya-title">Landing Page Produk</p>
+                <p class="karya-desc">Landing page promosi produk UMKM lokal dengan animasi scroll dan tampilan responsif untuk semua perangkat.</p>
+                <!-- ✏️ Ganti link karya 4 -->
+                <a href="https://example.com/karya4" target="_blank" rel="noopener" class="karya-btn">
+                  <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+                  Lihat Karya
+                </a>
+              </div>
+            </div>
+          </div>
+
+          <!--
+            ✏️ TAMBAH KARYA BARU — Salin blok di bawah ini dan isi datanya:
+
+          <div class="swiper-slide" style="width: 280px; height: auto;">
+            <div class="karya-card">
+              <div class="karya-img-wrap">
+                <img src="https://picsum.photos/300/200?random=55" alt="Judul Karya" loading="lazy" />
+              </div>
+              <div class="karya-body">
+                <p class="karya-title">Judul Karya</p>
+                <p class="karya-desc">Deskripsi singkat tentang karya ini.</p>
+                <a href="https://example.com/karya5" target="_blank" rel="noopener" class="karya-btn">
+                  <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+                  Lihat Karya
+                </a>
+              </div>
+            </div>
+          </div>
+          -->
+
+        </div><!-- /swiper-wrapper -->
+
+        <!-- Nav panah -->
+        <div class="swiper-button-prev"></div>
+        <div class="swiper-button-next"></div>
+
+        <!-- Pagination dots -->
+        <div class="swiper-pagination"></div>
+      </div><!-- /swiper -->
+
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════════════════
+       TENTANG / ABOUT (singkat)
+       ════════════════════════════════════════════════ -->
+  <section class="section-wrap px-6 py-16">
+    <div class="max-w-2xl mx-auto text-center">
+      <span class="section-line"></span>
+      <span class="section-heading">Tentang Saya</span>
+
+      <div class="mt-8 bg-[#13131f] border border-[#1e1e30] rounded-2xl p-8 text-left space-y-4">
+        <p class="text-[#9090b8] text-sm leading-relaxed">
+          Halo! Saya adalah lulusan SMK jurusan
+          <!-- ✏️ Ganti jurusan kamu -->
+          <span class="text-[#a78bfa] font-semibold">Teknik Komputer dan jaringan </span>
+          yang memiliki passion di dunia desain dan pengembangan web.
+        </p>
+        <p class="text-[#9090b8] text-sm leading-relaxed">
+          Saya menikmati proses kreatif dari mulai sketsa desain hingga menjadi produk digital yang bisa digunakan orang banyak. Saya selalu bersemangat untuk belajar hal baru dan berkontribusi dalam proyek yang bermakna.
+        </p>
+        <div class="flex flex-wrap gap-3 pt-2">
+          <span class="badge"><i class="fa-solid fa-map-pin text-xs"></i>
+            <!-- ✏️ Ganti kota kamu -->
+            Indonesia
+          </span>
+          <span class="badge"><i class="fa-solid fa-briefcase text-xs"></i> Open to Work</span>
+          <span class="badge"><i class="fa-solid fa-star text-xs"></i> Kreatif &amp; Detail</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ════════════════════════════════════════════════
+       FOOTER
+       ════════════════════════════════════════════════ -->
+  <footer>
+    <!-- ✏️ Ganti "Nama Saya" dengan nama kamu -->
+    <p>© <span id="year"></span> Nama Saya — Dibuat dengan <span style="color:#7c5cfc">♥</span> dan HTML</p>
+    <p class="mt-1 text-[#333355] text-xs">Portofolio ini dibangun dengan HTML, Tailwind CSS &amp; Swiper.js</p>
+  </footer>
+
+  <!-- ════════════════════════════════════════════════
+       SCRIPTS
+       ════════════════════════════════════════════════ -->
+
+  <!-- Swiper.js -->
+  <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+
+  <script>
+    // ── Tahun otomatis di footer ───────────────────
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // ── Inisialisasi Swiper ────────────────────────
+    const swiper = new Swiper('.mySwiper', {
+      // Jumlah slide terlihat (auto = ikut lebar slide)
+      slidesPerView: 'auto',
+      spaceBetween: 20,
+      centeredSlides: false,
+      grabCursor: true,          // cursor drag di desktop
+      freeMode: true,            // bebas geser tanpa snap
+      freeModeSticky: false,
+
+      // Navigasi panah
+      navigation: {
+        nextEl: '.swiper-button-next',
+        prevEl: '.swiper-button-prev',
+      },
+
+      // Pagination dots
+      pagination: {
+        el: '.swiper-pagination',
+        clickable: true,
+      },
+
+      // Efek mouse wheel scroll horizontal
+      mousewheel: {
+        enabled: true,
+        forceToAxis: true,       // hanya horizontal
+      },
+
+      // Touch / sentuhan jari
+      touchEventsTarget: 'container',
+
+      // Breakpoint (opsional, tapi freeMode sudah fleksibel)
+      breakpoints: {
+        0:   { slidesPerView: 1.2, spaceBetween: 16 },
+        480: { slidesPerView: 1.6, spaceBetween: 18 },
+        640: { slidesPerView: 2.2, spaceBetween: 20 },
+        900: { slidesPerView: 3.2, spaceBetween: 20 },
+        1200:{ slidesPerView: 4,   spaceBetween: 24 },
+      },
+    });
+
+    // ── Scroll-reveal sederhana (IntersectionObserver) ──
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(e => {
+        if (e.isIntersecting) {
+          e.target.style.opacity = 1;
+          e.target.style.transform = 'translateY(0)';
+          observer.unobserve(e.target);
+        }
+      });
+    }, { threshold: 0.15 });
+
+    document.querySelectorAll('.karya-card, .section-heading').forEach(el => {
+      el.style.opacity = 0;
+      el.style.transform = 'translateY(28px)';
+      el.style.transition = 'opacity 0.6s ease, transform 0.6s cubic-bezier(.23,1,.32,1)';
+      observer.observe(el);
+    });
+  </script>
+
+</body>
+</html>
